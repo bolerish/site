@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './app/__root'
 import { Route as PageRouteImport } from './app/page'
 import { Route as NotFoundRouteImport } from './app/not-found'
 import { Route as WritingPageRouteImport } from './app/writing/page'
+import { Route as PrivacyAppPageRouteImport } from './app/privacy/$app/page'
 import { Route as WritingSlugPageRouteImport } from './app/writing/$slug/page'
 
 const PageRoute = PageRouteImport.update({
@@ -29,6 +30,11 @@ const WritingPageRoute = WritingPageRouteImport.update({
   path: '/writing/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyAppPageRoute = PrivacyAppPageRouteImport.update({
+  id: '/privacy/$app/',
+  path: '/privacy/$app/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WritingSlugPageRoute = WritingSlugPageRouteImport.update({
   id: '/writing/$slug/',
   path: '/writing/$slug/',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof PageRoute
   '/not-found': typeof NotFoundRoute
   '/writing/': typeof WritingPageRoute
+  '/privacy/$app/': typeof PrivacyAppPageRoute
   '/writing/$slug/': typeof WritingSlugPageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof PageRoute
   '/not-found': typeof NotFoundRoute
   '/writing': typeof WritingPageRoute
+  '/privacy/$app': typeof PrivacyAppPageRoute
   '/writing/$slug': typeof WritingSlugPageRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,29 @@ export interface FileRoutesById {
   '/': typeof PageRoute
   '/not-found': typeof NotFoundRoute
   '/writing/': typeof WritingPageRoute
+  '/privacy/$app/': typeof PrivacyAppPageRoute
   '/writing/$slug/': typeof WritingSlugPageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/not-found' | '/writing/' | '/writing/$slug/'
+  fullPaths:
+    '/' | '/not-found' | '/writing/' | '/privacy/$app/' | '/writing/$slug/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/not-found' | '/writing' | '/writing/$slug'
-  id: '__root__' | '/' | '/not-found' | '/writing/' | '/writing/$slug/'
+  to: '/' | '/not-found' | '/writing' | '/privacy/$app' | '/writing/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/not-found'
+    | '/writing/'
+    | '/privacy/$app/'
+    | '/writing/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   PageRoute: typeof PageRoute
   NotFoundRoute: typeof NotFoundRoute
   WritingPageRoute: typeof WritingPageRoute
+  PrivacyAppPageRoute: typeof PrivacyAppPageRoute
   WritingSlugPageRoute: typeof WritingSlugPageRoute
 }
 
@@ -92,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WritingPageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy/$app/': {
+      id: '/privacy/$app/'
+      path: '/privacy/$app'
+      fullPath: '/privacy/$app/'
+      preLoaderRoute: typeof PrivacyAppPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/writing/$slug/': {
       id: '/writing/$slug/'
       path: '/writing/$slug'
@@ -106,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   PageRoute: PageRoute,
   NotFoundRoute: NotFoundRoute,
   WritingPageRoute: WritingPageRoute,
+  PrivacyAppPageRoute: PrivacyAppPageRoute,
   WritingSlugPageRoute: WritingSlugPageRoute,
 }
 export const routeTree = rootRouteImport

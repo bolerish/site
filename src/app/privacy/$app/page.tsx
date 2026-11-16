@@ -1,0 +1,44 @@
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Heading } from "@bolerish/ui/heading";
+import * as stylex from "@stylexjs/stylex";
+import { MarkdownContent } from "~/app/writing/$slug/_ui/MarkdownContent";
+import { NotFoundPage } from "~/app/not-found";
+import { RouterLink } from "~/shared/ui/RouterLink";
+import { pageLayout } from "~/shared/styles/page-layout.stylex";
+import less from "../_content/less.md?raw";
+import min from "../_content/min.md?raw";
+
+export const Route = createFileRoute("/privacy/$app/")({
+  staticData: { lang: "ko" },
+  loader: ({ params }) => {
+    if (params.app === "less") return { name: "Less", body: less };
+    if (params.app === "min") return { name: "Min", body: min };
+    throw notFound();
+  },
+  head: ({ loaderData }) => ({
+    meta: [{ title: `${loaderData?.name ?? "앱"} 개인정보처리방침 · bolerish` }],
+  }),
+  component: PrivacyPage,
+  notFoundComponent: NotFoundPage,
+});
+
+function PrivacyPage() {
+  const policy = Route.useLoaderData();
+  return (
+    <main {...stylex.props(pageLayout.page)}>
+      <div {...stylex.props(pageLayout.content)}>
+        <nav aria-label="홈으로">
+          <RouterLink to="/">bolerish</RouterLink>
+        </nav>
+        <article>
+          <Heading level={1} size="page">
+            {policy.name} 개인정보처리방침
+          </Heading>
+          <MarkdownContent
+            article={{ body: policy.body.slice(policy.body.indexOf("\n") + 1), headings: [] }}
+          />
+        </article>
+      </div>
+    </main>
+  );
+}

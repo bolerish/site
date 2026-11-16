@@ -64,6 +64,8 @@ export default defineConfig(async () => {
         pages: [
           { path: "/" },
           { path: "/writing" },
+          { path: "/privacy/less" },
+          { path: "/privacy/min" },
           { path: "/not-found", prerender: { outputPath: "/404.html", autoSubfolderIndex: false } },
           ...articles.map((article) => ({ path: article.href })),
         ],

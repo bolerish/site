@@ -45,7 +45,7 @@ const htmlSchema = {
   },
 };
 
-export function MarkdownContent({ article }: { article: Article }) {
+export function MarkdownContent({ article }: { article: Pick<Article, "body" | "headings"> }) {
   return (
     <div {...stylex.props(styles.body)}>
       <Markdown
