@@ -10,24 +10,24 @@ To hide the elements you select and apply those choices when you revisit a page,
 
 - Page addresses: the site origin, path, query parameters, and base URL.
 - Hidden element details: tags, display text, attributes, selectors, surrounding page structure, text excerpts, and fingerprints used to find matching elements.
-- Hiding records: creation and last-match times, matching results, and whether a rule applies to a page or a site layout.
+- Hiding records: record identifiers, creation times, matching rules and status fields, and whether a rule applies to a page or a site layout.
 - Preferences: whether hiding is enabled for a site, language, theme, and which update notices you have read.
 
 Page addresses and text excerpts may contain personal information displayed on the page. Less uses this information within your browser to apply your hiding choices. It does not collect a separate browsing history.
 
 ## Storage and sharing
 
-Less keeps hiding records and preferences in the browser's storage for the extension. It does not send this information to the developer or third parties, use advertising or analytics trackers, or sell user data.
+Less stores hiding records in a local database (IndexedDB). It stores preferences and a cache of page addresses and hiding selectors in the browser's local extension storage. The cache lets Less apply saved hiding rules as a page loads. It does not send this information to the developer or third parties, use advertising or analytics trackers, or sell user data.
 
 ## Permissions
 
-Less uses access to the active tab, script execution, and page navigation events to apply hiding rules and restore them after navigation. It uses storage permission to save hiding records and preferences.
+Less runs on HTTP and HTTPS pages where your browser allows it to access site content. It reads the current page address and inspects page elements to find and hide matches for your saved rules. It also uses access to the active tab, script execution, and page navigation events to open its controls and reapply hiding rules after navigation. Storage permission lets it save hiding records, cached selectors, and preferences.
 
 ## Retention and your choices
 
-Hiding records remain in your browser until you delete them. You can view and delete records in Less's hidden items list. You can also turn hiding off for a site without deleting its records.
+Hiding records remain in your browser until you delete them. You can view and restore individual items or reset a site's hidden items in Less. Restoring or resetting items deletes the corresponding records and updates the cached hiding selectors. You can also turn hiding off for a site without deleting its records.
 
-Removing Less deletes its extension storage from that browser profile. The developer does not hold a server-side copy of these records.
+Preferences remain until changed or the extension is removed. Removing Less deletes its extension storage from that browser profile. The developer does not hold a server-side copy of these records.
 
 ## Contact
 
