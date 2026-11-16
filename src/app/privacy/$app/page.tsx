@@ -6,13 +6,13 @@ import { NotFoundPage } from "~/app/not-found";
 import { RouterLink } from "~/shared/ui/RouterLink";
 import { pageLayout } from "~/shared/styles/page-layout.stylex";
 import less from "../_content/less.md?raw";
-import min from "../_content/min.md?raw";
+import anew from "../_content/anew.md?raw";
 
 export const Route = createFileRoute("/privacy/$app/")({
   staticData: { lang: "en" },
   loader: ({ params }) => {
     if (params.app === "less") return { name: "Less", body: less };
-    if (params.app === "min") return { name: "Min", body: min };
+    if (params.app === "anew") return { name: "Anew", body: anew };
     throw notFound();
   },
   head: ({ loaderData }) => ({
