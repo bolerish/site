@@ -1,38 +1,40 @@
-# Less 개인정보처리방침
+# Less Privacy Policy
 
-최종 수정일: 2026년 11월 16일
+Last updated: November 16, 2026
 
-Less는 웹페이지에서 원하지 않는 요소를 숨기는 확장 프로그램입니다. 이 방침은 Less가 기능을 제공하기 위해 어떤 정보를 사용하고 저장하는지 설명합니다.
+Less is a browser extension that hides unwanted elements on webpages. This policy explains the information Less uses and stores to provide this feature.
 
-## 사용하는 정보와 목적
+## Information used and why
 
-Less는 사용자가 선택한 요소를 숨기고, 같은 페이지를 다시 방문했을 때 숨김 상태를 적용하기 위해 다음 정보를 브라우저에 저장합니다.
+To hide the elements you select and apply those choices when you revisit a page, Less stores the following information in your browser:
 
-- 페이지 주소: 사이트 주소, 경로, 검색 매개변수, 기준 주소
-- 숨긴 요소 정보: 태그, 표시 문구, 속성, 선택자, 주변 요소의 구조와 텍스트 일부 및 일치 여부를 판단하는 특징값
-- 숨김 기록: 생성 시각, 마지막 일치 시각, 일치 결과와 적용 범위
-- 설정: 사이트별 숨김 적용 여부, 언어, 테마, 업데이트 안내 확인 상태
+- Page addresses: the site origin, path, query parameters, and base URL.
+- Hidden element details: tags, display text, attributes, selectors, surrounding page structure, text excerpts, and fingerprints used to find matching elements.
+- Hiding records: creation and last-match times, matching results, and whether a rule applies to a page or a site layout.
+- Preferences: whether hiding is enabled for a site, language, theme, and which update notices you have read.
 
-페이지 주소나 요소의 문구에는 해당 페이지에 표시된 개인정보가 포함될 수 있습니다. Less는 이 정보를 숨김 기능을 위해 브라우저 안에서 사용합니다. 별도의 방문 기록을 수집하지 않습니다.
+Page addresses and text excerpts may contain personal information displayed on the page. Less uses this information within your browser to apply your hiding choices. It does not collect a separate browsing history.
 
-## 저장과 외부 제공
+## Storage and sharing
 
-숨김 기록과 설정은 브라우저의 확장 프로그램 전용 저장 공간에 보관합니다. Less는 이 정보를 개발자의 서버나 제3자에게 전송하지 않으며, 광고나 사용 분석을 위한 추적 도구를 사용하지 않습니다. 사용자 데이터를 판매하지 않습니다.
+Less keeps hiding records and preferences in the browser's storage for the extension. It does not send this information to the developer or third parties, use advertising or analytics trackers, or sell user data.
 
-## 권한을 사용하는 이유
+## Permissions
 
-Less는 현재 탭의 페이지에 숨김 기능을 적용하고, 페이지 이동 후에도 저장한 숨김 상태를 다시 적용하기 위해 탭 접근, 스크립트 실행, 페이지 이동 감지 권한을 사용합니다. 저장 공간 권한은 숨김 기록과 설정을 보관하는 데 사용합니다.
+Less uses access to the active tab, script execution, and page navigation events to apply hiding rules and restore them after navigation. It uses storage permission to save hiding records and preferences.
 
-## 보관과 삭제
+## Retention and your choices
 
-숨김 기록은 사용자가 삭제할 때까지 브라우저에 남습니다. Less의 숨김 목록에서 기록을 확인하고 삭제할 수 있습니다. 기록을 삭제하지 않고 사이트별로 숨김 적용을 끌 수도 있습니다. 확장 프로그램을 제거하면 해당 브라우저 프로필의 Less 전용 저장 데이터도 삭제됩니다. 개발자는 이 기록의 서버 사본을 보관하지 않습니다.
+Hiding records remain in your browser until you delete them. You can view and delete records in Less's hidden items list. You can also turn hiding off for a site without deleting its records.
 
-## 문의
+Removing Less deletes its extension storage from that browser profile. The developer does not hold a server-side copy of these records.
 
-개발자: Minyeong Jeong (bolerish)
+## Contact
 
-개인정보 처리에 관한 문의는 [Less 크롬 웹 스토어 페이지](https://chromewebstore.google.com/detail/felknppmojnegbopgfkballkfijgijbg)의 개발자 연락처를 이용해 주세요. 문의에 필요한 경우가 아니라면 페이지에 표시된 민감한 정보를 메시지에 포함하지 마세요.
+Developer: Minyeong Jeong (bolerish)
 
-## 방침 변경
+For privacy questions, use the developer contact information on the [Less Chrome Web Store listing](https://chromewebstore.google.com/detail/felknppmojnegbopgfkballkfijgijbg). Please do not include sensitive page content in your message unless it is necessary to explain your question.
 
-데이터 처리 방식이 바뀌면 이 페이지의 내용과 최종 수정일을 갱신합니다.
+## Changes to this policy
+
+When our data practices change, we will update this page and its last-updated date.

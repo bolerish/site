@@ -1,49 +1,49 @@
-# Min 개인정보처리방침
+# Min Privacy Policy
 
-최종 수정일: 2026년 11월 16일
+Last updated: November 16, 2026
 
-Min은 새 탭에서 북마크를 검색하고 관리하는 확장 프로그램입니다. 이 방침은 Min이 사용하는 정보, 브라우저에 저장하는 정보, 외부 서비스로 보내는 정보를 설명합니다.
+Min is a browser extension for finding and managing bookmarks from a new tab. This policy explains the information Min uses, stores in your browser, and sends to external services.
 
-## 사용하는 정보와 목적
+## Bookmarks and preferences
 
-Min은 북마크를 표시하고 검색·추가·수정·삭제·이동하기 위해 브라우저의 북마크 제목, 주소, 폴더 구조에 접근합니다. 북마크 변경 사항은 브라우저의 북마크에 반영됩니다. 브라우저 계정의 북마크 동기화는 사용자의 브라우저 설정을 따릅니다.
+Min accesses bookmark titles, URLs, and folder structure to display, search, add, edit, delete, and move bookmarks. Changes you make in Min update your browser's bookmarks. Any bookmark synchronization through your browser account follows your browser settings.
 
-언어, 테마, 글꼴, 날짜·시간 표시, 단축키, 북마크 표시 방식, 선택한 폴더와 펼침 상태 등의 설정은 브라우저의 확장 프로그램 전용 저장 공간에 보관합니다. 글꼴 목록과 사이트 아이콘은 화면 표시를 위해 사용합니다.
+Min stores preferences in the browser's storage for the extension. These include language, theme, font, date and time display, keyboard shortcuts, bookmark display, selected folder, and expanded or collapsed folders. It uses available font information and site icons to display the interface.
 
-Min은 북마크와 설정을 개발자의 서버로 전송하지 않으며, 광고나 사용 분석을 위한 추적 도구를 사용하지 않습니다. 사용자 데이터를 판매하지 않습니다.
+Min does not send bookmarks or preferences to the developer, use advertising or analytics trackers, or sell user data.
 
-## 웹 검색
+## Web searches
 
-북마크 검색은 브라우저 안에서 처리합니다. 웹 검색을 실행하면 입력한 검색어를 선택한 검색 서비스(Google, Bing, DuckDuckGo 또는 Brave)로 보내고 검색 결과 페이지로 이동합니다. 이후 정보 처리는 해당 서비스의 개인정보처리방침을 따릅니다.
+Bookmark searches run within your browser. When you submit a web search, Min sends your search terms to your selected search service: Google, Bing, DuckDuckGo, or Brave. It then opens that service's results page. That service handles the request under its own privacy policy.
 
-## 날씨와 위치 정보
+## Weather and location
 
-날씨 기능은 기본적으로 꺼져 있습니다. 사용자가 날씨 기능을 설정하면 선택한 도시의 이름과 좌표, 날씨 설정 및 날씨 조회 결과를 브라우저에 저장합니다.
+Weather is off by default. When you configure weather, Min stores the selected city's name and coordinates, weather preferences, and cached weather results in your browser.
 
-- 도시를 검색할 때는 검색한 도시명과 표시 언어를 Open-Meteo의 도시 검색 서비스로 보냅니다. 저장한 도시의 표시 언어를 바꿀 때도 이 서비스를 사용할 수 있습니다.
-- 날씨를 조회할 때는 선택한 위치의 위도와 경도를 Open-Meteo로 보냅니다.
-- 현재 위치를 사용할 때는 브라우저의 위치 기능으로 좌표를 가져옵니다. 위치 이름을 확인하기 위해 좌표를 소수점 둘째 자리까지 반올림한 뒤 표시 언어와 함께 BigDataCloud로 보냅니다. 현재 위치에 접근하려면 사용자의 위치 접근 허용이 필요합니다.
+- City searches send the city name you enter and the display language to Open-Meteo's geocoding service. Updating the language of a saved city can also use this service.
+- Weather requests send the selected location's latitude and longitude to Open-Meteo.
+- When you choose to use your current location, Min requests coordinates from the browser's location feature. Min rounds these coordinates to two decimal places and sends them, along with the display language, to BigDataCloud to find the location name. Access to your current location requires location permission.
 
-외부 서비스에 요청할 때는 통신에 필요한 IP 주소 등의 정보도 해당 서비스에 전달됩니다. 각 서비스의 정보 처리 및 보관 기준은 [Open-Meteo 개인정보처리방침](https://open-meteo.com/en/terms)과 [BigDataCloud 개인정보처리방침](https://www.bigdatacloud.com/privacy-and-cookie-policy)을 확인해 주세요.
+Requests to these services also disclose connection information such as your IP address. Their handling and retention of this information follow the [Open-Meteo privacy policy](https://open-meteo.com/en/terms) and the [BigDataCloud privacy policy](https://www.bigdatacloud.com/privacy-and-cookie-policy).
 
-현재 위치를 제공하지 않고 도시를 직접 검색해 설정할 수도 있습니다. 날씨 기능을 끄면 이후 자동 날씨 조회를 중단하지만, 저장한 도시나 기존 날씨 데이터가 삭제되지는 않습니다. 개발자는 위치 정보나 날씨 요청의 사본을 전달받지 않습니다.
+You can select a city manually instead of using your current location. Turning weather off stops further automatic weather requests; it does not itself delete the saved city or cached data. The developer does not receive a copy of your location or weather requests.
 
-## 권한을 사용하는 이유
+## Permissions
 
-Min은 북마크 권한으로 북마크를 표시하고 관리합니다. 사이트 아이콘과 글꼴 설정 권한은 아이콘과 사용 가능한 글꼴을 표시하는 데, 저장 공간 권한은 설정과 날씨 데이터를 보관하는 데 사용합니다. 위치 권한은 앞서 설명한 현재 위치 기능에 사용합니다.
+Min uses bookmark permission to display and manage bookmarks, favicon and font settings permissions to display site icons and available fonts, and storage permission to save preferences and weather data. Location permission supports the current-location option described above.
 
-## 보관과 삭제
+## Retention and your choices
 
-설정과 날씨 데이터는 다른 값으로 바뀌거나 삭제될 때까지 브라우저의 확장 프로그램 전용 저장 공간에 보관합니다. 확장 프로그램을 제거하면 해당 브라우저 프로필의 Min 전용 저장 데이터도 삭제됩니다. 개발자는 이 데이터의 서버 사본을 보관하지 않습니다.
+Preferences and weather data remain in the browser's extension storage until replaced or deleted. Removing Min deletes its extension storage from that browser profile. The developer does not hold a server-side copy of this data.
 
-Min을 제거해도 브라우저의 북마크는 삭제되지 않습니다. 북마크는 Min이나 브라우저의 북마크 관리자에서 직접 관리할 수 있습니다. 외부 서비스로 전달된 정보의 보관과 삭제는 각 서비스의 정책을 따릅니다.
+Removing Min does not delete your browser's bookmarks. You can manage bookmarks in Min or your browser's bookmark manager. Information already sent to external services is subject to their own retention and deletion policies.
 
-## 문의
+## Contact
 
-개발자: Minyeong Jeong (bolerish)
+Developer: Minyeong Jeong (bolerish)
 
-개인정보 처리에 관한 문의는 [Min 크롬 웹 스토어 페이지](https://chromewebstore.google.com/detail/ldneponnlimkbgkfnafacikfdoijkmph)의 개발자 연락처를 이용해 주세요. 문의에 필요한 경우가 아니라면 민감한 북마크나 위치 정보를 메시지에 포함하지 마세요.
+For privacy questions, use the developer contact information on the [Min Chrome Web Store listing](https://chromewebstore.google.com/detail/ldneponnlimkbgkfnafacikfdoijkmph). Please do not include sensitive bookmark or location information in your message unless it is necessary to explain your question.
 
-## 방침 변경
+## Changes to this policy
 
-데이터 처리 방식이 바뀌면 이 페이지의 내용과 최종 수정일을 갱신합니다.
+When our data practices change, we will update this page and its last-updated date.
