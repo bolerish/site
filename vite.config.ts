@@ -4,18 +4,38 @@ import {
   parseArticle,
   articleSitemap,
 } from "./src/app/writing/_lib/content-build.ts";
+import { buildFontSubsets, fullFontsDirectory } from "./src/shared/lib/font-build.ts";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import stylex from "@stylexjs/unplugin";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig(async () => {
+const resolvePath = (path: string) => fileURLToPath(new URL(path, import.meta.url));
+
+// `pnpm build` builds twice. The first pass uses this mode and the full fonts. The second pass
+// reads the HTML of the first pass to find the characters that the font subsets need.
+const FONT_TEXT_MODE = "font-text";
+
+export default defineConfig(async ({ command, mode }) => {
   const articles = await discoverArticles();
+  const usesFontSubsets = command === "build" && mode !== FONT_TEXT_MODE;
+  const fontSubsetsDirectory = resolvePath("dist/font-subsets");
+  if (usesFontSubsets) {
+    await buildFontSubsets({
+      htmlDirectory: resolvePath("dist/client"),
+      sourceDirectory: resolvePath("src"),
+      outputDirectory: fontSubsetsDirectory,
+    });
+  }
   return {
     resolve: {
       tsconfigPaths: true,
       alias: [
+        {
+          find: "~fonts",
+          replacement: usesFontSubsets ? fontSubsetsDirectory : fullFontsDirectory,
+        },
         {
           find: /^@bolerish\/ui$/,
           replacement: fileURLToPath(
@@ -49,6 +69,17 @@ export default defineConfig(async () => {
           const file = id.slice(0, -"?article".length);
           this.addWatchFile(file);
           return `export default ${JSON.stringify(parseArticle(await readFile(file, "utf8"), file))}`;
+        },
+      } satisfies Plugin,
+      {
+        name: "font-license",
+        applyToEnvironment: (environment) => environment.name === "client",
+        async generateBundle() {
+          this.emitFile({
+            type: "asset",
+            name: "LINESeedKR-OFL.txt",
+            source: await readFile(`${fullFontsDirectory}/LINESeedKR-OFL.txt`),
+          });
         },
       } satisfies Plugin,
       stylex.vite({ useCSSLayers: true }),

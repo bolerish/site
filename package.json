@@ -7,7 +7,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src",
     "check": "pnpm typecheck && pnpm lint",
-    "build": "vite build",
+    "build": "vite build --mode font-text && vite build",
     "deploy": "pnpm build && wrangler pages deploy dist/client --project-name site",
     "preview": "vite preview"
   },
@@ -39,6 +39,7 @@
     "oxfmt": "^0.76.0",
     "oxlint": "1.91.0",
     "remark-parse": "^11.0.0",
+    "subset-font": "^2.10.0",
     "typescript": "5.9.3",
     "unified": "^11.0.5",
     "vite": "^8.3.5",
