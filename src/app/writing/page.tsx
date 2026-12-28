@@ -14,7 +14,7 @@ import { articles, articleYears } from "~/app/writing/_model/articles";
 const description =
   "웹에서 무언가를 만들고 있습니다. 일상에서 발견한 것들을 직접 만들어보고, 더 나은 방법을 고민하는 걸 좋아합니다.";
 const title = "Minyeong · bolerish";
-const canonical = "https://bolerish.com/writing";
+const canonical = "https://bolerish.com/writing/";
 const image = new URL(profile, "https://bolerish.com").href;
 export const Route = createFileRoute("/writing/")({
   staticData: { lang: "ko" },
