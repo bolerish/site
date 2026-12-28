@@ -6,6 +6,13 @@ import { useEffect, type ReactNode } from "react";
 import { NotFoundPage } from "~/app/not-found";
 import css from "~/site.css?url";
 
+// Empty in development, where the full fonts are not split into subsets.
+const firstScreenFonts = import.meta.glob<string>("~fonts/LINESeedKR-{Rg,Bd}-latin.woff2", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -13,20 +20,13 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
     ],
     links: [
-      {
+      ...Object.values(firstScreenFonts).map((href) => ({
         rel: "preload",
-        href: "/fonts/LINESeedKR-Rg.woff2",
+        href,
         as: "font",
         type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "preload",
-        href: "/fonts/LINESeedKR-Bd.woff2",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
+        crossOrigin: "anonymous" as const,
+      })),
       { rel: "stylesheet", href: css },
       ...(import.meta.env.DEV ? [{ rel: "stylesheet", href: "/virtual:stylex.css" }] : []),
       { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
