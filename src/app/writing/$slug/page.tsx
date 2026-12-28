@@ -31,7 +31,7 @@ export const Route = createFileRoute("/writing/$slug/")({
             { property: "og:title", content: article.title + " · bolerish" },
             { property: "og:description", content: article.description },
             { property: "og:type", content: "article" },
-            { property: "og:url", content: "https://bolerish.com" + article.href },
+            { property: "og:url", content: "https://bolerish.com" + article.href + "/" },
             { property: "og:site_name", content: "bolerish" },
             { property: "og:image", content: image },
             { property: "og:image:width", content: "1254" },
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/writing/$slug/")({
             { name: "twitter:image", content: image },
             { name: "twitter:image:alt", content: "Minyeong 프로필" },
           ],
-          links: [{ rel: "canonical", href: "https://bolerish.com" + article.href }],
+          links: [{ rel: "canonical", href: "https://bolerish.com" + article.href + "/" }],
         }
       : {},
   component: ArticlePage,
